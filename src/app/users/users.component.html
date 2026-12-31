@@ -1,0 +1,24 @@
+<div class="row row-cols-1 row-cols-md-3 g-4">
+    <div class="col"*ngFor="let user of usersList">
+        <div class="card" >
+            <img [src]="user.image" class="card-img-top" alt="...">
+            <div class="card-body">
+                <h5 class="card-title">{{user.username}}</h5>
+                <p>Email: {{ user.email }}</p>
+                <p>Phone: {{ user.phone }}</p>
+                <p>Birthdate: {{ user.birthDate | date: 'longDate' }}</p>
+                @if(user.role == 'admin') {
+                    <span class="badge text-bg-danger">{{user.role}}</span>
+                    }@else if(user.role == 'user') {
+                    <span class="badge text-bg-success">{{user.role}}</span>
+                    }@else {
+                    <span class="badge text-bg-warning">{{user.role}}</span>
+                    }
+                   
+
+                
+            </div>
+        </div>
+    </div>
+
+</div>
